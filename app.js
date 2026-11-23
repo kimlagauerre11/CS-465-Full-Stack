@@ -8,6 +8,7 @@ var hbs = require('hbs');
 var indexRouter = require('./app_server/routes/index');
 var usersRouter = require('./app_server/routes/users');
 var travelerRouter = require('./app_server/routes/traveler');
+require('./app_server/models/db');
 
 var app = express();
 
