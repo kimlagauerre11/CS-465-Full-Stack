@@ -1,14 +1,19 @@
-var fs = require('fs');
+const travel = async (req, res, next) => {
+    try {
+        const response = await fetch('http://localhost:3000/api/trips');
 
-var trips = JSON.parse(fs.readFileSync('./data/trips.json', 'utf8'));
+        if (!response.ok) {
+            throw new Error(`Could not load trips (${response.status})`);
+        }
 
-const travel = (req, res) => {
-    res.render('travel', {
-        title: 'Travlr Getaways',
-        trips: trips
-    });
+        const trips = await response.json();
+        res.render('travel', {
+            title: 'Travlr Getaways',
+            trips: trips
+        });
+    } catch (error) {
+        next(error);
+    }
 };
 
-module.exports = {
-    travel
-};
+module.exports = { travel };
