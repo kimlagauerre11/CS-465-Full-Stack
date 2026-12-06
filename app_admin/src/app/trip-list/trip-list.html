@@ -1,0 +1,8 @@
+<h2>Travlr Getaways Trips</h2>
+<p>Trips loaded: {{ trips().length }}</p>
+
+<div class="trip-list">
+  @for (trip of trips(); track trip.code) {
+    <app-trip-card [trip]="trip"></app-trip-card>
+  }
+</div>

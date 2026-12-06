@@ -4,6 +4,7 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 var hbs = require('hbs');
+var cors = require('cors');
 
 var indexRouter = require('./app_server/routes/index');
 var usersRouter = require('./app_server/routes/users');
@@ -12,6 +13,7 @@ require('./app_api/models/db');
 var apiRouter = require('./app_api/routes/index');
 
 var app = express();
+app.use(cors({ origin: 'http://localhost:4200' }));
 
 // view engine setup
 app.set('views', path.join(__dirname, 'app_server', 'views'));

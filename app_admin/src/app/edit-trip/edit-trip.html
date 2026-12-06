@@ -1,0 +1,39 @@
+
+<h2>Edit Trip</h2>
+
+<div>
+  <label>Enter Trip Code:</label>
+  <input [(ngModel)]="tripCode" name="tripCode" placeholder="Example: TEST001">
+  <button type="button" (click)="loadTrip()">Find Trip</button>
+</div>
+
+@if (trip) {
+  <form (ngSubmit)="saveTrip()">
+    <p><strong>Editing:</strong> {{ trip.name }}</p>
+
+    <label>Trip Name:</label>
+    <input name="name" [(ngModel)]="trip.name" required>
+
+    <label>Duration:</label>
+    <input name="length" [(ngModel)]="trip.length" required>
+
+    <label>Start Date:</label>
+    <input type="date" name="start" [(ngModel)]="trip.start" required>
+
+    <label>Resort:</label>
+    <input name="resort" [(ngModel)]="trip.resort" required>
+
+    <label>Price Per Person:</label>
+    <input name="perPerson" [(ngModel)]="trip.perPerson" required>
+
+    <label>Image Filename:</label>
+    <input name="image" [(ngModel)]="trip.image" required>
+
+    <label>Description:</label>
+    <textarea name="description" [(ngModel)]="trip.description" required></textarea>
+
+    <button type="submit">Save Changes</button>
+  </form>
+}
+
+<p>{{ message }}</p>
