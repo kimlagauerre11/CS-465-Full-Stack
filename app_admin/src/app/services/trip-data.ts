@@ -10,6 +10,17 @@ export class TripData {
   private http = inject(HttpClient);
   private apiUrl = 'http://localhost:3000/api/trips';
 
+private getAuthHeaders() {
+  const token = sessionStorage.getItem('travlr-token');
+
+  return {
+    headers: {
+      Authorization: `Bearer ${token || ''}`
+    }
+  };
+}
+
+
   getTrips(): Observable<Trip[]> {
     return this.http.get<Trip[]>(this.apiUrl);
   }
@@ -19,14 +30,14 @@ export class TripData {
   }
 
   addTrip(trip: Trip): Observable<Trip> {
-    return this.http.post<Trip>(this.apiUrl, trip);
+    return this.http.post<Trip>(this.apiUrl, trip, this.getAuthHeaders());
   }
 
   updateTrip(trip: Trip): Observable<Trip> {
-    return this.http.put<Trip>(`${this.apiUrl}/${trip.code}`, trip);
+    return this.http.put<Trip>(`${this.apiUrl}/${trip.code}`, trip, this.getAuthHeaders());
   }
 
   deleteTrip(code: string): Observable<unknown> {
-    return this.http.delete(`${this.apiUrl}/${code}`);
+    return this.http.delete(`${this.apiUrl}/${code}`, this.getAuthHeaders());
   }
 }

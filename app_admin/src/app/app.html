@@ -1,7 +1,12 @@
-
 <main>
   <h1>Travlr Getaways Admin</h1>
+
+  <app-login (loginSuccess)="isLoggedIn.set(true)"></app-login>
+
   <app-trip-list></app-trip-list>
-  <app-add-trip></app-add-trip>
-  <app-edit-trip></app-edit-trip>
+
+  @if (isLoggedIn()) {
+    <app-add-trip></app-add-trip>
+    <app-edit-trip></app-edit-trip>
+  }
 </main>
